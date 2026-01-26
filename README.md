@@ -103,6 +103,55 @@ if err != nil {
 }
 ```
 
+## Agentic Features
+
+### Agent Tasks
+```go
+result, err := client.Agent.Run(ctx, &hexgenerative.AgentRunRequest{
+	Task:  "Research AI trends and summarize",
+	Model: "hexa-ultra",
+})
+```
+
+### RAG (Knowledge Base)
+```go
+// Upload document
+client.RAG.Upload(ctx, &hexgenerative.RAGUploadRequest{
+	Title:   "Company Policy",
+	Content: "Employees get 30 days leave...",
+})
+
+// Search
+results, _ := client.RAG.Search(ctx, &hexgenerative.RAGSearchRequest{
+	Query: "leave policy",
+})
+```
+
+### Context Management (300K Tokens)
+```go
+session, _ := client.Context.Create(ctx, &hexgenerative.ContextCreateRequest{
+	SystemPrompt: "You are a helpful assistant",
+})
+
+client.Context.Add(ctx, &hexgenerative.ContextAddRequest{
+	SessionID: session["data"].(map[string]interface{})["session_id"].(string),
+	Message: hexgenerative.ChatMessage{Role: "user", Content: "Hello!"},
+})
+```
+
+### Code Execution
+```go
+result, _ := client.Code.Execute(ctx, &hexgenerative.CodeExecuteRequest{
+	Code: "print(sum(range(100)))",
+})
+```
+
+### Tools
+```go
+tools, _ := client.Tools.List(ctx)
+fmt.Printf("Found %v tools\n", tools["data"].(map[string]interface{})["count"])
+```
+
 ## License
 
 MIT
